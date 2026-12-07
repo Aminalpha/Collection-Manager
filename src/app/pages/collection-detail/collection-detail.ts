@@ -9,7 +9,7 @@ import { CollectionItemCard } from '../../components/collection-item-card/collec
   imports: [SearchBar, CollectionItemCard],
   selector: 'app-collection-detail',
   styleUrl: './collection-detail.scss',
-  templateUrl: './collection-detail.html',
+  templateUrl: './collection-detail.html'
 })
 export class CollectionDetail {
 
@@ -23,11 +23,13 @@ export class CollectionDetail {
   collectionItem = computed(
     () => {
       const allItems = this.selectedCollection()?.items;
+      
+  
       return allItems?.filter(item => 
                               item.name.toLowerCase()
-                              .includes( this.search()
-                              .toLowerCase())
+                              .includes(this.search()?.toLowerCase())
                             )
+                          
     }
   );
 

@@ -10,7 +10,7 @@ export class CollectionService {
     private currentItemIndex: {[key: number]: number} = {}
 
 
-    constructor(){
+    constructor() {
         this.load();
     }
 
@@ -111,7 +111,7 @@ export class CollectionService {
         return storedCopy.copy();
     }
 
-    delete(collectionId: number): void{
+    delete(collectionId: number): void {
         this.collections = this.collections.filter(
             collection => collection.id !== collectionId
         );
@@ -133,7 +133,7 @@ export class CollectionService {
         return storedCollection.copy();
     }
 
-    updateItem(collection: Collection, item: CollectionItem){
+    updateItem(collection: Collection, item: CollectionItem) {
         const storedCollection = this.collections.find(
             storedCollection => storedCollection.id === collection.id);
 
@@ -150,7 +150,7 @@ export class CollectionService {
         return storedCollection.copy();
     }
 
-    deleteItem(collectionId: number, itemId: number): Collection | null{
+    deleteItem(collectionId: number, itemId: number): Collection | null {
         const storedCollection = this.collections.find(
             storedCollection => storedCollection.id === collectionId);
         
