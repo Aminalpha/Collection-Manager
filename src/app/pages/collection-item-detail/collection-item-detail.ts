@@ -1,6 +1,6 @@
-import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Component, inject, input, signal } from '@angular/core';
+import { Router } from '@angular/router';
+
 
 @Component({
   imports: [],
@@ -8,40 +8,23 @@ import { Subscription } from 'rxjs';
   styleUrl: './collection-item-detail.scss',
   templateUrl: './collection-item-detail.html',
 })
-export class CollectionItemDetail implements OnInit, OnDestroy{
+export class CollectionItemDetail {
 
-  private readonly activedRoute = inject(ActivatedRoute);
   private readonly router  = inject(Router);
-  itemId = signal<number | null>(null);
-
-  routeSubscription : Subscription | null = null;
-
-  ngOnInit(): void {
-    this.routeSubscription = this.activedRoute.params.subscribe(
-      (params) => {
-              const selectedId = params["id"] ? parseInt(params["id"]) : null;
-              this.itemId.set(selectedId);
-      }
-    );
-
-  }
+  id = input<string | null>(null);
 
   next(){
 
-    const currentId = this.itemId();
+    const currentId = this.id();
 
     if(currentId) {
-      const nextId = currentId+1;
+      const nextId = parseInt(currentId)+1;
       this.router.navigate(["item", nextId]);
     }
 
 
   }
 
-  ngOnDestroy(): void {
-    if(this.routeSubscription) {
-      this.routeSubscription.unsubscribe();
-    }
-  }
+
 
 }
