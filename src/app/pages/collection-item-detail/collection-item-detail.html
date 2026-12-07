@@ -1,6 +1,7 @@
-@if(id()){
-    Item {{id()}}!
-    <button (click)="next()">Next</button>
+@let selectedItemId = id();
+@if(selectedItemId){
+    Item {{+selectedItemId}}!
+    <button [routerLink]="['/item', +selectedItemId + 1 ]">Next</button>
 }
 @else{
     New item!
